@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:schema1="http://schema.org/"
+  xmlns:ex="http://example.org/football#"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:foaf="http://xmlns.com/foaf/0.1/"
+>
+  <schema1:SportsTeam rdf:about="http://example.org/football#FCBarcelona">
+    <foaf:name>Futbol Club Barcelona</foaf:name>
+    <schema1:alternateName xml:lang="ca">Barça</schema1:alternateName>
+    <schema1:foundingDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1899-11-29</schema1:foundingDate>
+    <schema1:numberOfEmployees rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">27</schema1:numberOfEmployees>
+    <schema1:memberOf>
+      <schema1:SportsOrganization rdf:about="http://example.org/football#LaLiga">
+        <foaf:name xml:lang="es">La Liga</foaf:name>
+        <schema1:location xml:lang="en">Spain</schema1:location>
+        <schema1:foundingDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1929-02-10</schema1:foundingDate>
+      </schema1:SportsOrganization>
+    </schema1:memberOf>
+    <ex:homeStadium>
+      <schema1:StadiumOrArena rdf:about="http://example.org/football#CampNou">
+        <foaf:name>Spotify Camp Nou</foaf:name>
+        <schema1:maximumAttendeeCapacity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">99354</schema1:maximumAttendeeCapacity>
+        <ex:locatedInCity xml:lang="ca">Barcelona</ex:locatedInCity>
+      </schema1:StadiumOrArena>
+    </ex:homeStadium>
+    <ex:rival>
+      <schema1:SportsTeam rdf:about="http://example.org/football#RealMadrid">
+        <foaf:name>Real Madrid C.F.</foaf:name>
+        <schema1:alternateName xml:lang="es">Los Blancos</schema1:alternateName>
+        <schema1:foundingDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1902-03-06</schema1:foundingDate>
+        <schema1:memberOf rdf:resource="http://example.org/football#LaLiga"/>
+      </schema1:SportsTeam>
+    </ex:rival>
+  </schema1:SportsTeam>
+  <foaf:Person rdf:about="http://example.org/football#MarcusRashford">
+    <foaf:name>Marcus Rashford</foaf:name>
+    <schema1:birthDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1997-10-31</schema1:birthDate>
+    <schema1:nationality xml:lang="en">English</schema1:nationality>
+    <ex:playsFor>
+      <schema1:SportsTeam rdf:about="http://example.org/football#ManchesterUnited">
+        <foaf:name>Manchester United F.C.</foaf:name>
+        <schema1:alternateName xml:lang="en">The Red Devils</schema1:alternateName>
+        <schema1:foundingDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1878-01-01</schema1:foundingDate>
+        <schema1:numberOfEmployees rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</schema1:numberOfEmployees>
+        <schema1:memberOf rdf:resource="http://example.org/football#PremierLeague"/>
+        <ex:homeStadium rdf:resource="http://example.org/football#OldTrafford"/>
+        <ex:rival rdf:resource="http://example.org/football#ManchesterCity"/>
+      </schema1:SportsTeam>
+    </ex:playsFor>
+  </foaf:Person>
+  <schema1:StadiumOrArena rdf:about="http://example.org/football#OldTrafford">
+    <foaf:name>Old Trafford</foaf:name>
+    <schema1:maximumAttendeeCapacity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">74310</schema1:maximumAttendeeCapacity>
+    <ex:locatedInCity xml:lang="en">Manchester</ex:locatedInCity>
+  </schema1:StadiumOrArena>
+  <schema1:SportsOrganization rdf:about="http://example.org/football#PremierLeague">
+    <foaf:name xml:lang="en">Premier League</foaf:name>
+    <schema1:location xml:lang="en">England</schema1:location>
+    <schema1:foundingDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1992-02-20</schema1:foundingDate>
+  </schema1:SportsOrganization>
+</rdf:RDF>

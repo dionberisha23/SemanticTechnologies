@@ -1,0 +1,74 @@
+@prefix ex:     <http://example.org/football#> .
+@prefix foaf:   <http://xmlns.com/foaf/0.1/> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <http://schema.org/> .
+
+#################################################################
+#  Topic: Football clubs, their leagues, stadiums and players
+#################################################################
+
+############################
+#  Clubs
+############################
+
+ex:ManchesterUnited a schema:SportsTeam ;
+    foaf:name          "Manchester United F.C." ;
+    schema:alternateName "The Red Devils"@en ;            # language tag
+    schema:foundingDate "1878-01-01"^^xsd:date ;          # typed literal
+    schema:numberOfEmployees "20"^^xsd:integer ;          # typed literal (league titles)
+    schema:memberOf    ex:PremierLeague ;                 # link between resources
+    ex:homeStadium     ex:OldTrafford ;                   # link between resources
+    ex:rival           ex:ManchesterCity .
+
+ex:FCBarcelona a schema:SportsTeam ;
+    foaf:name          "Futbol Club Barcelona" ;
+    schema:alternateName "Barça"@ca ;                     # Catalan language tag
+    schema:foundingDate "1899-11-29"^^xsd:date ;
+    schema:numberOfEmployees "27"^^xsd:integer ;
+    schema:memberOf    ex:LaLiga ;
+    ex:homeStadium     ex:CampNou ;
+    ex:rival           ex:RealMadrid .
+
+ex:RealMadrid a schema:SportsTeam ;
+    foaf:name          "Real Madrid C.F." ;
+    schema:alternateName "Los Blancos"@es ;               # Spanish language tag
+    schema:foundingDate "1902-03-06"^^xsd:date ;
+    schema:memberOf    ex:LaLiga .
+
+############################
+#  Leagues
+############################
+
+ex:PremierLeague a schema:SportsOrganization ;
+    foaf:name          "Premier League"@en ;
+    schema:location     "England"@en ;
+    schema:foundingDate "1992-02-20"^^xsd:date .
+
+ex:LaLiga a schema:SportsOrganization ;
+    foaf:name          "La Liga"@es ;
+    schema:location     "Spain"@en ;
+    schema:foundingDate "1929-02-10"^^xsd:date .
+
+############################
+#  Stadiums
+############################
+
+ex:OldTrafford a schema:StadiumOrArena ;
+    foaf:name          "Old Trafford" ;
+    schema:maximumAttendeeCapacity "74310"^^xsd:integer ;
+    ex:locatedInCity   "Manchester"@en .
+
+ex:CampNou a schema:StadiumOrArena ;
+    foaf:name          "Spotify Camp Nou" ;
+    schema:maximumAttendeeCapacity "99354"^^xsd:integer ;
+    ex:locatedInCity   "Barcelona"@ca .
+
+############################
+#  Player (links a person to a club)
+############################
+
+ex:MarcusRashford a foaf:Person ;
+    foaf:name          "Marcus Rashford" ;
+    schema:birthDate    "1997-10-31"^^xsd:date ;
+    schema:nationality  "English"@en ;
+    ex:playsFor         ex:ManchesterUnited .           # link between resources

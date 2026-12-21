@@ -1,0 +1,166 @@
+{
+  "@context": {
+    "brick": "https://brickschema.org/schema/Brick#",
+    "csvw": "http://www.w3.org/ns/csvw#",
+    "dc": "http://purl.org/dc/elements/1.1/",
+    "dcam": "http://purl.org/dc/dcam/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dcmitype": "http://purl.org/dc/dcmitype/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "doap": "http://usefulinc.com/ns/doap#",
+    "ex": "http://example.org/football#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "geo": "http://www.opengis.net/ont/geosparql#",
+    "odrl": "http://www.w3.org/ns/odrl/2/",
+    "org": "http://www.w3.org/ns/org#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "prof": "http://www.w3.org/ns/dx/prof/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "qb": "http://purl.org/linked-data/cube#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "schema": "https://schema.org/",
+    "schema1": "http://schema.org/",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "sosa": "http://www.w3.org/ns/sosa/",
+    "ssn": "http://www.w3.org/ns/ssn/",
+    "time": "http://www.w3.org/2006/time#",
+    "vann": "http://purl.org/vocab/vann/",
+    "void": "http://rdfs.org/ns/void#",
+    "wgs": "https://www.w3.org/2003/01/geo/wgs84_pos#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "ex:MarcusRashford",
+      "@type": "foaf:Person",
+      "ex:playsFor": {
+        "@id": "ex:ManchesterUnited"
+      },
+      "foaf:name": "Marcus Rashford",
+      "schema1:birthDate": {
+        "@type": "xsd:date",
+        "@value": "1997-10-31"
+      },
+      "schema1:nationality": {
+        "@language": "en",
+        "@value": "English"
+      }
+    },
+    {
+      "@id": "ex:CampNou",
+      "@type": "schema1:StadiumOrArena",
+      "ex:locatedInCity": {
+        "@language": "ca",
+        "@value": "Barcelona"
+      },
+      "foaf:name": "Spotify Camp Nou",
+      "schema1:maximumAttendeeCapacity": 99354
+    },
+    {
+      "@id": "ex:ManchesterUnited",
+      "@type": "schema1:SportsTeam",
+      "ex:homeStadium": {
+        "@id": "ex:OldTrafford"
+      },
+      "ex:rival": {
+        "@id": "ex:ManchesterCity"
+      },
+      "foaf:name": "Manchester United F.C.",
+      "schema1:alternateName": {
+        "@language": "en",
+        "@value": "The Red Devils"
+      },
+      "schema1:foundingDate": {
+        "@type": "xsd:date",
+        "@value": "1878-01-01"
+      },
+      "schema1:memberOf": {
+        "@id": "ex:PremierLeague"
+      },
+      "schema1:numberOfEmployees": 20
+    },
+    {
+      "@id": "ex:LaLiga",
+      "@type": "schema1:SportsOrganization",
+      "foaf:name": {
+        "@language": "es",
+        "@value": "La Liga"
+      },
+      "schema1:foundingDate": {
+        "@type": "xsd:date",
+        "@value": "1929-02-10"
+      },
+      "schema1:location": {
+        "@language": "en",
+        "@value": "Spain"
+      }
+    },
+    {
+      "@id": "ex:PremierLeague",
+      "@type": "schema1:SportsOrganization",
+      "foaf:name": {
+        "@language": "en",
+        "@value": "Premier League"
+      },
+      "schema1:foundingDate": {
+        "@type": "xsd:date",
+        "@value": "1992-02-20"
+      },
+      "schema1:location": {
+        "@language": "en",
+        "@value": "England"
+      }
+    },
+    {
+      "@id": "ex:OldTrafford",
+      "@type": "schema1:StadiumOrArena",
+      "ex:locatedInCity": {
+        "@language": "en",
+        "@value": "Manchester"
+      },
+      "foaf:name": "Old Trafford",
+      "schema1:maximumAttendeeCapacity": 74310
+    },
+    {
+      "@id": "ex:RealMadrid",
+      "@type": "schema1:SportsTeam",
+      "foaf:name": "Real Madrid C.F.",
+      "schema1:alternateName": {
+        "@language": "es",
+        "@value": "Los Blancos"
+      },
+      "schema1:foundingDate": {
+        "@type": "xsd:date",
+        "@value": "1902-03-06"
+      },
+      "schema1:memberOf": {
+        "@id": "ex:LaLiga"
+      }
+    },
+    {
+      "@id": "ex:FCBarcelona",
+      "@type": "schema1:SportsTeam",
+      "ex:homeStadium": {
+        "@id": "ex:CampNou"
+      },
+      "ex:rival": {
+        "@id": "ex:RealMadrid"
+      },
+      "foaf:name": "Futbol Club Barcelona",
+      "schema1:alternateName": {
+        "@language": "ca",
+        "@value": "Barça"
+      },
+      "schema1:foundingDate": {
+        "@type": "xsd:date",
+        "@value": "1899-11-29"
+      },
+      "schema1:memberOf": {
+        "@id": "ex:LaLiga"
+      },
+      "schema1:numberOfEmployees": 27
+    }
+  ]
+}
