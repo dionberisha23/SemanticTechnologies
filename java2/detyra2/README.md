@@ -87,6 +87,32 @@ Parts 1–3 **together** are the RDFS model in Turtle: the class declarations an
 hierarchy (Part 1), the property declarations with domain/range (Part 2), and the
 instance triples that use them (Part 3).
 
+## Part 5 — Inference questions
+
+**1. If Student is a subclass of Person, and Arben is an instance of Student, what can we infer about Arben?**
+
+Arben is also a Person. Because `ex:Student rdfs:subClassOf ex:Person`, every instance of Student is automatically an instance of Person. So `ex:Arben rdf:type ex:Person` is inferred without being stated.
+
+**2. If the property `teaches` has Professor as its domain, and Ermira teaches SemanticTechnologies, what can we infer about Ermira?**
+
+Ermira is a Professor. `rdfs:domain` says: whatever is the subject of `teaches` must be of that type. So from `ex:Ermira ex:teaches ex:SemanticTechnologies`, the reasoner infers `ex:Ermira rdf:type ex:Professor`.
+
+**3. If the property `enrolledIn` has Course as its range, and Arben enrolledIn SemanticTechnologies, what can we infer about SemanticTechnologies?**
+
+SemanticTechnologies is a Course. `rdfs:range` constrains the object of the property, so `ex:SemanticTechnologies rdf:type ex:Course` is inferred.
+
+**4. Two additional examples of new knowledge that can be inferred without declaring it explicitly:**
+
+- `ex:leon` is a GraduateStudent, and GraduateStudent ⊑ Student ⊑ Person, so Leon is inferred to be both a Student and a Person (transitive subclass chain).
+- `ex:worksAt` has domain Professor and range Faculty. From `ex:profArben ex:worksAt ex:FIEK`, the reasoner infers `ex:profArben` is a Professor and `ex:FIEK` is a Faculty, even if those types weren't declared.
+
+**5. Difference between RDF and RDFS, and why RDFS is important for representing structured knowledge:**
+
+- RDF is just the data layer: it lets you state facts as triples (subject–predicate–object), e.g. "Arben teaches SemanticTechnologies." It has no notion of what a class or a property means — it can't tell you Arben must be a Professor.
+- RDFS is the schema layer on top: it adds vocabulary (`rdfs:Class`, `subClassOf`, `domain`, `range`) to describe how those terms relate.
+
+RDFS matters because it lets a machine infer new facts instead of needing everything spelled out. You state a few triples plus the schema, and a reasoner derives the rest (types, subclass memberships). That's what turns a flat pile of triples into structured, queryable knowledge — and it keeps the data consistent, since the domain/range rules act as a shared contract for what each property expects.
+
 ---
 
 ## Checking it parses
