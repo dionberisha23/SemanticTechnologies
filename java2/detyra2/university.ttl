@@ -157,3 +157,77 @@ ex:credits a rdf:Property ;
     rdfs:comment "The number of ECTS credits awarded for a course."@en ;
     rdfs:domain  ex:Course ;
     rdfs:range   xsd:integer .
+
+#################################################################
+#  PART 3 - RDF TRIPLES (instances / individuals)
+#
+#  Concrete data describing our university, using the classes
+#  and properties defined above. (> 10 triples.)
+#################################################################
+
+# ---- Faculties ----
+
+ex:FIEK a ex:Faculty ;
+    ex:hasName  "Faculty of Electrical and Computer Engineering"@en ;
+    ex:headedBy ex:profArben .
+
+ex:FSHMN a ex:Faculty ;
+    ex:hasName "Faculty of Mathematics and Natural Sciences"@en .
+
+# ---- Professors ----
+
+ex:profArben a ex:Professor ;
+    ex:hasName  "Arben Krasniqi" ;
+    ex:hasEmail "arben.krasniqi@uni.edu" ;
+    ex:worksAt  ex:FIEK ;
+    ex:teaches  ex:CS101 , ex:CS201 .
+
+ex:profElira a ex:Professor ;
+    ex:hasName  "Elira Hoxha" ;
+    ex:hasEmail "elira.hoxha@uni.edu" ;
+    ex:worksAt  ex:FIEK ;
+    ex:teaches  ex:DB305 .
+
+# ---- Courses ----
+
+ex:CS101 a ex:Course ;
+    ex:hasName    "Introduction to Programming"@en ;
+    ex:courseCode "CS101" ;
+    ex:credits    "6"^^xsd:integer ;
+    ex:offeredBy  ex:FIEK .
+
+ex:CS201 a ex:Course ;
+    ex:hasName         "Data Structures"@en ;
+    ex:courseCode      "CS201" ;
+    ex:credits         "6"^^xsd:integer ;
+    ex:offeredBy       ex:FIEK ;
+    ex:hasPrerequisite ex:CS101 .                 # CS201 requires CS101 first
+
+ex:DB305 a ex:Course ;
+    ex:hasName    "Database Systems"@en ;
+    ex:courseCode "DB305" ;
+    ex:credits    "5"^^xsd:integer ;
+    ex:offeredBy  ex:FIEK .
+
+# ---- Students ----
+
+ex:dion a ex:Student ;
+    ex:hasName    "Dion Berisha" ;
+    ex:studentID  "STU-2023-001" ;
+    ex:studiesAt  ex:FIEK ;
+    ex:enrolledIn ex:CS101 , ex:CS201 .
+
+ex:arta a ex:Student ;
+    ex:hasName    "Arta Gashi" ;
+    ex:studentID  "STU-2023-002" ;
+    ex:studiesAt  ex:FIEK ;
+    ex:enrolledIn ex:CS101 .
+
+# ---- Graduate student (uses the deeper class + hasAdvisor) ----
+
+ex:leon a ex:GraduateStudent ;
+    ex:hasName    "Leon Morina" ;
+    ex:studentID  "GRAD-2024-007" ;
+    ex:studiesAt  ex:FIEK ;
+    ex:enrolledIn ex:DB305 ;
+    ex:hasAdvisor ex:profArben .
