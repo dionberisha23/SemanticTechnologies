@@ -8,10 +8,16 @@ entailed triples. For each question we check that the expected fact was
 inferred even though it was never stated explicitly.
 """
 
+from pathlib import Path
+
 from rdflib import Graph, Namespace, RDF, RDFS
 from owlrl import DeductiveClosure, RDFS_Semantics
 
 EX = Namespace("http://example.org/university#")
+
+# The Turtle file sits next to this script, so resolve its path from __file__.
+# This way the script runs no matter which folder you launch it from.
+TTL_FILE = Path(__file__).resolve().parent / "university.ttl"
 
 
 def inferred(graph, s, p, o):
@@ -21,7 +27,7 @@ def inferred(graph, s, p, o):
 
 def main():
     g = Graph()
-    g.parse("university.ttl", format="turtle")
+    g.parse(TTL_FILE, format="turtle")
 
     # --- facts from the Part 5 questions, stated WITHOUT any type ---
     # Q1: Arben is a Student
