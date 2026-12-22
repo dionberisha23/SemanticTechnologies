@@ -50,3 +50,110 @@ ex:Course a rdfs:Class ;
 ex:Faculty a rdfs:Class ;
     rdfs:label   "Faculty"@en , "Fakulteti"@sq ;
     rdfs:comment "An academic unit of the university that offers courses."@en .
+
+#################################################################
+#  PART 2 - PROPERTIES (with domain and range)
+#
+#  * Object properties link two resources (range is a class).
+#  * Datatype properties link a resource to a literal value
+#    (range is an XSD datatype such as xsd:string or xsd:integer).
+#################################################################
+
+# ----------------------------------------------------------------
+#  Object properties (resource -> resource)
+# ----------------------------------------------------------------
+
+### A student is enrolled in a course ###
+ex:enrolledIn a rdf:Property ;
+    rdfs:label   "enrolled in"@en , "i regjistruar ne"@sq ;
+    rdfs:comment "Relates a student to a course they are enrolled in."@en ;
+    rdfs:domain  ex:Student ;
+    rdfs:range   ex:Course .
+
+### A professor teaches a course ###
+ex:teaches a rdf:Property ;
+    rdfs:label   "teaches"@en , "jep mesim"@sq ;
+    rdfs:comment "Relates a professor to a course they teach."@en ;
+    rdfs:domain  ex:Professor ;
+    rdfs:range   ex:Course .
+
+### A course is offered by a faculty ###
+ex:offeredBy a rdf:Property ;
+    rdfs:label   "offered by"@en , "ofruar nga"@sq ;
+    rdfs:comment "Relates a course to the faculty that offers it."@en ;
+    rdfs:domain  ex:Course ;
+    rdfs:range   ex:Faculty .
+
+### A professor works at / is a member of a faculty ###
+ex:worksAt a rdf:Property ;
+    rdfs:label   "works at"@en , "punon ne"@sq ;
+    rdfs:comment "Relates a professor to the faculty they belong to."@en ;
+    rdfs:domain  ex:Professor ;
+    rdfs:range   ex:Faculty .
+
+### A student studies at a faculty ###
+ex:studiesAt a rdf:Property ;
+    rdfs:label   "studies at"@en , "studion ne"@sq ;
+    rdfs:comment "Relates a student to the faculty where they study."@en ;
+    rdfs:domain  ex:Student ;
+    rdfs:range   ex:Faculty .
+
+### A graduate student has a supervising professor ###
+ex:hasAdvisor a rdf:Property ;
+    rdfs:label   "has advisor"@en , "ka udheheqes"@sq ;
+    rdfs:comment "Relates a graduate student to their supervising professor."@en ;
+    rdfs:domain  ex:GraduateStudent ;
+    rdfs:range   ex:Professor .
+
+### A faculty is headed by a professor (the dean) ###
+ex:headedBy a rdf:Property ;
+    rdfs:label   "headed by"@en , "udhehequr nga"@sq ;
+    rdfs:comment "Relates a faculty to the professor who is its dean."@en ;
+    rdfs:domain  ex:Faculty ;
+    rdfs:range   ex:Professor .
+
+### A course can require another course as a prerequisite (self-referential) ###
+ex:hasPrerequisite a rdf:Property ;
+    rdfs:label   "has prerequisite"@en , "ka parakusht"@sq ;
+    rdfs:comment "Relates a course to another course that must be taken first."@en ;
+    rdfs:domain  ex:Course ;
+    rdfs:range   ex:Course .
+
+# ----------------------------------------------------------------
+#  Datatype properties (resource -> literal value)
+# ----------------------------------------------------------------
+
+### The name of a person ###
+ex:hasName a rdf:Property ;
+    rdfs:label   "has name"@en , "ka emrin"@sq ;
+    rdfs:comment "The full name of a person."@en ;
+    rdfs:domain  ex:Person ;
+    rdfs:range   xsd:string .
+
+### The e-mail address of a person ###
+ex:hasEmail a rdf:Property ;
+    rdfs:label   "has email"@en , "ka email"@sq ;
+    rdfs:comment "The e-mail address of a person."@en ;
+    rdfs:domain  ex:Person ;
+    rdfs:range   xsd:string .
+
+### The unique ID number of a student ###
+ex:studentID a rdf:Property ;
+    rdfs:label   "student ID"@en , "numri i studentit"@sq ;
+    rdfs:comment "The unique identification number of a student."@en ;
+    rdfs:domain  ex:Student ;
+    rdfs:range   xsd:string .
+
+### The code of a course (e.g. CS101) ###
+ex:courseCode a rdf:Property ;
+    rdfs:label   "course code"@en , "kodi i lendes"@sq ;
+    rdfs:comment "The short code identifying a course, e.g. CS101."@en ;
+    rdfs:domain  ex:Course ;
+    rdfs:range   xsd:string .
+
+### The number of ECTS credits a course is worth ###
+ex:credits a rdf:Property ;
+    rdfs:label   "credits"@en , "kredite"@sq ;
+    rdfs:comment "The number of ECTS credits awarded for a course."@en ;
+    rdfs:domain  ex:Course ;
+    rdfs:range   xsd:integer .
