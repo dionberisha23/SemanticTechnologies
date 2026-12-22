@@ -1,0 +1,52 @@
+#################################################################
+#  University Semantic Knowledge Graph
+#  Detyra 2 - Modelimi semantik me RDF dhe RDFS
+#
+#  Scenario: A university wants a knowledge graph describing
+#            students, professors, courses and faculties.
+#################################################################
+
+# ---- Prefix / namespace declarations ----
+@prefix ex:   <http://example.org/university#> .   # our university vocabulary
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+#################################################################
+#  PART 1 - CLASSES (and the class hierarchy)
+#  We define at least 5 classes. Student and Professor are
+#  subclasses of Person; GraduateStudent is a subclass of Student.
+#################################################################
+
+### Person - the top class for human beings in the university ###
+ex:Person a rdfs:Class ;
+    rdfs:label   "Person"@en , "Person"@sq ;
+    rdfs:comment "A human being in the university (base class for Student and Professor)."@en .
+
+### Student - a Person who studies ###
+ex:Student a rdfs:Class ;
+    rdfs:label      "Student"@en , "Student"@sq ;
+    rdfs:comment    "A person enrolled in courses at the university."@en ;
+    rdfs:subClassOf ex:Person .                    # every Student is a Person
+
+### GraduateStudent - a more specific kind of Student (deeper hierarchy) ###
+ex:GraduateStudent a rdfs:Class ;
+    rdfs:label      "Graduate Student"@en , "Student i diplomuar"@sq ;
+    rdfs:comment    "A student following a master's or PhD programme."@en ;
+    rdfs:subClassOf ex:Student .                   # Student -> GraduateStudent
+
+### Professor - a Person who teaches ###
+ex:Professor a rdfs:Class ;
+    rdfs:label      "Professor"@en , "Profesor"@sq ;
+    rdfs:comment    "A person who teaches courses at the university."@en ;
+    rdfs:subClassOf ex:Person .                    # every Professor is a Person
+
+### Course - a unit of teaching ###
+ex:Course a rdfs:Class ;
+    rdfs:label   "Course"@en , "Lenda"@sq ;
+    rdfs:comment "A course / subject offered by a faculty and taught by a professor."@en .
+
+### Faculty - an organisational unit of the university ###
+ex:Faculty a rdfs:Class ;
+    rdfs:label   "Faculty"@en , "Fakulteti"@sq ;
+    rdfs:comment "An academic unit of the university that offers courses."@en .
