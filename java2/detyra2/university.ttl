@@ -13,9 +13,7 @@
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 #################################################################
-#  PART 1 - CLASSES (and the class hierarchy)
-#  We define at least 5 classes. Student and Professor are
-#  subclasses of Person; GraduateStudent is a subclass of Student.
+#  Classes and the class hierarchy
 #################################################################
 
 ### Person - the top class for human beings in the university ###
@@ -29,7 +27,7 @@ ex:Student a rdfs:Class ;
     rdfs:comment    "A person enrolled in courses at the university."@en ;
     rdfs:subClassOf ex:Person .                    # every Student is a Person
 
-### GraduateStudent - a more specific kind of Student (deeper hierarchy) ###
+### GraduateStudent - a more specific kind of Student ###
 ex:GraduateStudent a rdfs:Class ;
     rdfs:label      "Graduate Student"@en , "Student i diplomuar"@sq ;
     rdfs:comment    "A student following a master's or PhD programme."@en ;
@@ -52,11 +50,11 @@ ex:Faculty a rdfs:Class ;
     rdfs:comment "An academic unit of the university that offers courses."@en .
 
 #################################################################
-#  PART 2 - PROPERTIES (with domain and range)
+#  Properties (with domain and range)
 #
-#  * Object properties link two resources (range is a class).
-#  * Datatype properties link a resource to a literal value
-#    (range is an XSD datatype such as xsd:string or xsd:integer).
+#  Object properties link two resources (range is a class).
+#  Datatype properties link a resource to a literal value
+#  (range is an XSD datatype such as xsd:string or xsd:integer).
 #################################################################
 
 # ----------------------------------------------------------------
@@ -112,7 +110,7 @@ ex:headedBy a rdf:Property ;
     rdfs:domain  ex:Faculty ;
     rdfs:range   ex:Professor .
 
-### A course can require another course as a prerequisite (self-referential) ###
+### A course can require another course as a prerequisite ###
 ex:hasPrerequisite a rdf:Property ;
     rdfs:label   "has prerequisite"@en , "ka parakusht"@sq ;
     rdfs:comment "Relates a course to another course that must be taken first."@en ;
@@ -159,10 +157,10 @@ ex:credits a rdf:Property ;
     rdfs:range   xsd:integer .
 
 #################################################################
-#  PART 3 - RDF TRIPLES (instances / individuals)
+#  Instances (individuals)
 #
-#  Concrete data describing our university, using the classes
-#  and properties defined above. (> 10 triples.)
+#  Concrete data describing the university, using the classes
+#  and properties defined above.
 #################################################################
 
 # ---- Faculties ----
